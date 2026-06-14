@@ -1,0 +1,5 @@
+# This file contains project tasks for ai
+# * at the line beginning means repeatable task every build run
+# - at the line beginning means task to be done once, task can be multiline
+
+* collect reports and clean up code where it is non-invasive, check build can complete
