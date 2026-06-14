@@ -1,3 +1,3 @@
-package org.mjdev.skeleton
+package org.mjdev.kmpskeleton
 
 actual fun platformName(): String = "iOS"

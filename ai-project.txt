@@ -1,0 +1,13 @@
+# ai-project.txt — single source of truth for project identity.
+# Read by the `syncProjectIdentity` task (runs automatically before every build / prebuild),
+# which writes these values into gradle/libs.versions.toml (app-name, app-pkg-name).
+# From there they flow into the whole build (namespaces, applicationId, mainClass, distributable
+# names) and into .github/workflows/release.yml (which reads app-name from the catalog).
+#
+# To rebrand the skeleton: change the two lines below, then run any Gradle command — the prebuild
+# sync updates the catalog AND migrates the Kotlin sources to the new package automatically.
+# Note: `package` must be valid on every target — use lower-case letters, digits and dots only.
+# No underscores: Kotlin/Wasm rejects underscores in package names (JS interop).
+
+name=KMPSkeleton
+package=org.mjdev.kmpskeleton

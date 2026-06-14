@@ -1,4 +1,4 @@
-package org.mjdev.skeleton
+package org.mjdev.kmpskeleton
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

@@ -1,8 +1,8 @@
 ####################################################################################################
 [versions]
 ### app metadata ###################################################################################
-app-name = "kmp-skeleton"
-app-pkg-name = "org.mjdev.skeleton"
+app-name = "KMPSkeleton"
+app-pkg-name = "org.mjdev.kmpskeleton"
 app-pkg-version = "1.0.0"
 app-description = "Kotlin Multiplatform skeleton"
 app-copyright = "(C) 2026 mjdev"
@@ -17,7 +17,7 @@ android-min-sdk = "24"
 android-target-sdk = "36"
 ### plugin versions ################################################################################
 gradle = "9.0.1"            # Android Gradle Plugin
-kotlin = "2.2.10"
+kotlin = "2.2.20"
 compose-plugin = "1.10.0"
 gradle-ktlint = "13.0.0"
 qodana = "2025.1.1"

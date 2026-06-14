@@ -43,6 +43,13 @@ holds harness settings. `.run/` has IDE run configurations.
 
 ## Make it yours
 
-1. Rename the package `org.mjdev.skeleton` and the namespaces in the module build files.
-2. Set app metadata in `gradle/libs.versions.toml` (`[versions]` `app-*`).
-3. Replace `shared/src/commonMain/.../App.kt` with your UI.
+1. **Edit `ai-project.txt`** (`name` + `package`) — the single source of truth for project
+   identity. On the next Gradle command a prebuild sync (in `settings.gradle.kts`) automatically:
+   writes `app-name` / `app-pkg-name` into `gradle/libs.versions.toml` (from where namespaces,
+   `applicationId`, the desktop `mainClass`, distributable names and the CI workflow derive) **and
+   migrates the Kotlin sources** to the new package (moves package dirs + rewrites `package`/`import`).
+   Use a package with lower-case letters, digits and dots only — no underscores (Kotlin/Wasm).
+2. Write what you want built into **`ai-todo.txt`**; the `runAiAgent` task (claude-code / mistral /
+   ollama) reads it and edits the code for you. Or just edit the code yourself.
+3. Replace `shared/src/commonMain/.../App.kt` with your UI; tune the rest of the `app-*` metadata in
+   `gradle/libs.versions.toml`.

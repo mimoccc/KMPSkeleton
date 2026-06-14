@@ -4,11 +4,13 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+val appPkg = libs.versions.app.pkg.name.get()
+
 android {
-    namespace = "org.mjdev.skeleton"
+    namespace = appPkg
     compileSdk = libs.versions.android.compile.sdk.get().toInt()
     defaultConfig {
-        applicationId = "org.mjdev.skeleton"
+        applicationId = appPkg
         minSdk = libs.versions.android.min.sdk.get().toInt()
         targetSdk = libs.versions.android.target.sdk.get().toInt()
         versionCode = libs.versions.app.pkg.version.get().replace(".", "").toInt()

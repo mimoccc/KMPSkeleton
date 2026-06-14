@@ -142,6 +142,12 @@ val collectReleases = tasks.register<Copy>("collectReleases") {
     }
 }
 
+// Order web after the native collection so a wasm/web failure (e.g. a missing browser toolchain
+// on the host) can't discard the desktop + android artifacts already written to releases/.
+// (mustRunAfter, not finalizedBy — the wasm task chain carries its own finalizers and a
+//  finalizer-of-finalizer graph deadlocks Gradle's scheduler.)
+packageWebZip.configure { mustRunAfter(collectReleases) }
+
 val buildAll = tasks.register("buildAll") {
     group = "mjdev"
     description = "Builds every distributable this host can produce into releases/ (desktop + android + web), plus reports."

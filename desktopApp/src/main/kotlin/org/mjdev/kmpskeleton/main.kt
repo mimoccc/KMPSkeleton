@@ -1,4 +1,4 @@
-package org.mjdev.skeleton
+package org.mjdev.kmpskeleton
 
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application

@@ -53,7 +53,9 @@ jobs:
       - name: Read version
         id: ver
         shell: bash
-        run: echo "version=$(grep -E '^app-pkg-version' gradle/libs.versions.toml | sed -E 's/.*"(.*)".*/\1/')" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "version=$(grep -E '^app-pkg-version' gradle/libs.versions.toml | sed -E 's/.*"(.*)".*/\1/')" >> "$GITHUB_OUTPUT"
+          echo "name=$(grep -E '^app-name' gradle/libs.versions.toml | sed -E 's/.*"(.*)".*/\1/')" >> "$GITHUB_OUTPUT"
 
       # ---------- linux + android + reports (ubuntu) ----------
       - name: Build linux + android + reports
@@ -79,7 +81,7 @@ jobs:
         run: ./gradlew :desktopApp:packageReleaseDmg --stacktrace || echo "::warning::macOS .dmg failed — skipped"
 
       # ---------- ios (not available) ----------
-      - name: iOS (skipped — no iOS target)
+      - name: iOS (skipped — needs macOS + Xcode)
         if: matrix.os == 'macos-latest'
         shell: bash
         run: |
@@ -97,7 +99,7 @@ jobs:
           find packages -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.dmg' -o -name '*.pkg' \) -exec cp -v {} upload/ \; 2>/dev/null || true
           # reports copied into the release (zipped tree)
           if [ -d reports ] && [ -n "$(ls -A reports 2>/dev/null)" ]; then
-            (cd reports && zip -r "../upload/mjdev-desktop-${VER}-reports.zip" .) || echo "::warning::reports zip failed"
+            (cd reports && zip -r "../upload/${{ steps.ver.outputs.name }}-${VER}-reports.zip" .) || echo "::warning::reports zip failed"
           fi
           echo "=== produced for ${{ matrix.target }} ==="; ls -la upload/ || true
 
@@ -120,7 +122,9 @@ jobs:
       - name: Read version
         id: ver
         shell: bash
-        run: echo "version=$(grep -E '^app-pkg-version' gradle/libs.versions.toml | sed -E 's/.*"(.*)".*/\1/')" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "version=$(grep -E '^app-pkg-version' gradle/libs.versions.toml | sed -E 's/.*"(.*)".*/\1/')" >> "$GITHUB_OUTPUT"
+          echo "name=$(grep -E '^app-name' gradle/libs.versions.toml | sed -E 's/.*"(.*)".*/\1/')" >> "$GITHUB_OUTPUT"
 
       - name: Download all artifacts
         uses: actions/download-artifact@v4
@@ -136,7 +140,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', steps.ver.outputs.version) }}
-          name: mjdev-desktop v${{ steps.ver.outputs.version }}
+          name: ${{ steps.ver.outputs.name }} v${{ steps.ver.outputs.version }}
           files: dist/**
           fail_on_unmatched_files: false
         env:
